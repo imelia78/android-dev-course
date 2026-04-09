@@ -30,16 +30,14 @@ class PaymentActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_payment)
 
-        // 🔗 привязка
-        title = findViewById(R.id.title)
-        price = findViewById(R.id.price)
-        total = findViewById(R.id.total)
-        image = findViewById(R.id.image)
+        title = findViewById(R.id.paymentTitle)
+        price = findViewById(R.id.paymentPrice)
+        total = findViewById(R.id.paymentTotal)
+        image = findViewById(R.id.paymentImage)
         standard = findViewById(R.id.standardShipping)
         express = findViewById(R.id.expressShipping)
-        payBtn = findViewById(R.id.payBtn)
+        payBtn = findViewById(R.id.payButton)
 
-        // 📥 получаем данные
         val name = intent.getStringExtra("name") ?: ""
         basePrice = intent.getDoubleExtra("price", 0.0)
         val imageRes = intent.getIntExtra("image", 0)
@@ -48,14 +46,14 @@ class PaymentActivity : AppCompatActivity() {
         price.text = "Price: $${String.format("%,.0f", basePrice)}"
         image.setImageResource(imageRes)
 
-        // 👉 сразу считаем
+        // default выбор
+        standard.isChecked = true
+
         calculateTotal()
 
-        // 🔄 переключение доставки
         standard.setOnClickListener { calculateTotal() }
         express.setOnClickListener { calculateTotal() }
 
-        // 💳 переход дальше
         payBtn.setOnClickListener {
             startActivity(Intent(this, SuccessActivity::class.java))
         }
@@ -63,12 +61,10 @@ class PaymentActivity : AppCompatActivity() {
 
     private fun calculateTotal() {
         val discounted = basePrice * 0.95
-
         val shipping = if (express.isChecked) 1700.0 else 0.0
-
         val final = discounted + shipping
 
-        total.text = "Total: $${String.format("%,.0f", final)}"
+        total.text = "$${String.format("%,.0f", final)}"
     }
 }
 
