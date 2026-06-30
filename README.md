@@ -78,6 +78,19 @@ All data is stored in **Firebase Realtime Database**.
 
 Any change—adding or deleting a movie—is reflected throughout the application immediately via a real-time database listener, eliminating the need for manual refresh logic.
 
+
+CinemaReview also includes a lightweight statistics dashboard that transforms your movie diary into meaningful insights.
+
+The dashboard provides an instant overview of your collection by displaying:
+
+the total number of movies you've watched;
+your average movie rating;
+the distribution of movies across genres;
+your most frequently selected emotion.
+
+All statistics are calculated locally from the synchronized movie list, making the dashboard fast, responsive, and always up to date without requiring additional database queries.
+
+Rather than simply storing information, the dashboard helps users reflect on their viewing habits and discover patterns in their personal movie journey.
 ---
 
 # 🛠️ Technical Stack
