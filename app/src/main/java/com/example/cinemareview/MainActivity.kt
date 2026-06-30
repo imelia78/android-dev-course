@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -31,6 +32,7 @@ import com.example.cinemareview.navigation.Screen
 import com.example.cinemareview.ui.screens.AddMovieScreen
 import com.example.cinemareview.ui.screens.MovieDetailScreen
 import com.example.cinemareview.ui.screens.MoviesScreen
+import com.example.cinemareview.ui.screens.StatsScreen
 import com.example.cinemareview.ui.theme.CinemaReviewTheme
 import com.example.cinemareview.viewmodel.MovieViewModel
 
@@ -52,7 +54,8 @@ class MainActivity : ComponentActivity() {
 
                 val bottomNavItems = listOf(
                     BottomNavItem("My films", Icons.AutoMirrored.Filled.List, Screen.MovieList),
-                    BottomNavItem("Add", Icons.Default.Add, Screen.AddMovie)
+                    BottomNavItem("Add", Icons.Default.Add, Screen.AddMovie),
+                    BottomNavItem("Stats", Icons.Default.Insights, Screen.Stats)
                 )
 
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -124,6 +127,17 @@ class MainActivity : ComponentActivity() {
                             )
 
 
+                        }
+                        composable(Screen.Stats.route) {
+                            StatsScreen(viewModel = viewModel)
+                        }
+                        composable(Screen.MovieDetail.route) { backStackEntry ->
+                            val movieId = backStackEntry.arguments?.getString("movieId") ?: ""
+                            MovieDetailScreen(
+                                movieId = movieId,
+                                viewModel = viewModel,
+                                onBack = { navController.popBackStack() }
+                            )
                         }
                     }
                 }

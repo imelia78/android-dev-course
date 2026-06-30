@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 
 class MovieViewModel : ViewModel() {
@@ -77,4 +80,36 @@ class MovieViewModel : ViewModel() {
     fun deleteMovie(movieId: String) {
         repository.deleteMovie(movieId)
     }
+
+    // Statistics — derived from all movies, not just filtered ones
+    val totalMovies: StateFlow<Int> = _allMovies
+        .map { it.size }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    val averageRating: StateFlow<Double> = _allMovies
+        .map { movies ->
+            if (movies.isEmpty()) 0.0
+            else movies.map { it.rating }.average()
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.0)
+
+    val mostFrequentEmotion: StateFlow<String> = _allMovies
+        .map { movies ->
+            movies.filter { it.emotion.isNotEmpty() }
+                .groupingBy { it.emotion }
+                .eachCount()
+                .maxByOrNull { it.value }
+                ?.key ?: ""
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+    val genreDistribution: StateFlow<List<Pair<String, Int>>> = _allMovies
+        .map { movies ->
+            movies.filter { it.genre.isNotEmpty() }
+                .groupingBy { it.genre }
+                .eachCount()
+                .toList()
+                .sortedByDescending { it.second }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 }
