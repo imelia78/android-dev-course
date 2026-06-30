@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "786358847556",
+    "firebase_url": "https://cinemareview-fcc1d-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "cinemareview-fcc1d",
+    "storage_bucket": "cinemareview-fcc1d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786358847556:android:f20b29e19a8f8b287dd411",
+        "android_client_info": {
+          "package_name": "com.example.cinemareview"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAb2npk604s1WTboK46CNVFIGwRPZNmxD8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
